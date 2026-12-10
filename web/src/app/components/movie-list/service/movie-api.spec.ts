@@ -1,3 +1,4 @@
+import { provideHttpClient } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
 import { MovieApi } from './movie-api';
 
@@ -5,7 +6,9 @@ describe('MovieApi', () => {
   let service: MovieApi;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({});
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient()],
+    });
     service = TestBed.inject(MovieApi);
   });
 
