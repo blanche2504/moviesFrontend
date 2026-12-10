@@ -11,4 +11,8 @@ import { Logout } from './components/auth/logout/logout';
 })
 export class App {
   protected readonly title = signal('web');
+
+  isUserLogged(): boolean {
+    return !!localStorage.getItem('token');
+  }
 }
