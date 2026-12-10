@@ -14,7 +14,9 @@ describe('MovieItem', () => {
     fixture.componentRef.setInput('movie', {
       id: 1,
       title: 'Test movie',
+      director: 'Test director',
       description: 'Test description',
+      channel: null,
     });
     component = fixture.componentInstance;
     await fixture.whenStable();
