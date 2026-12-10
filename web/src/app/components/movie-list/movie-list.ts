@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { Subscription } from 'rxjs';
 
 import { Movie } from '../../models/Movie';
@@ -19,7 +19,10 @@ export class MovieList implements OnInit, OnDestroy {
   channelList: StreamingChannel[] = [];
   private subscription: Subscription = new Subscription();
 
-  constructor(private api: MovieApi) {}
+  constructor(
+    private api: MovieApi,
+    private cdr: ChangeDetectorRef,
+  ) {}
 
   ngOnInit(): void {
     this.onGetMovieList();
@@ -31,6 +34,7 @@ export class MovieList implements OnInit, OnDestroy {
       this.api.getMovieList().subscribe({
         next: (movieList: Movie[]): void => {
           this.movieList = movieList;
+          this.cdr.markForCheck();
         },
         error: (e: HttpErrorResponse) => {
           throw Error(
@@ -46,6 +50,7 @@ export class MovieList implements OnInit, OnDestroy {
       this.api.getChannelList().subscribe({
         next: (channelList: StreamingChannel[]): void => {
           this.channelList = channelList;
+          this.cdr.markForCheck();
         },
         error: (e: HttpErrorResponse) => {
           throw Error(
