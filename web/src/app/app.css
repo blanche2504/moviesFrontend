@@ -11,3 +11,11 @@
   height: 35vh;
   width: 100%;
 }
+
+.navbar {
+  min-height: 4rem;
+}
+
+nav .logo-font {
+  font-size: 1.3rem;
+}

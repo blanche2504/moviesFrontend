@@ -1,10 +1,10 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { RouterLink, RouterOutlet } from '@angular/router';
 
-import { MovieList } from './components/movie-list/movie-list';
+import { Logout } from './components/auth/logout/logout';
 
 @Component({
-  imports: [RouterOutlet, MovieList],
+  imports: [RouterOutlet, RouterLink, Logout],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
